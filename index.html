@@ -65,6 +65,61 @@
         <p class="micro">Generation attempts: <strong id="attempts">—</strong></p>
       </section>
     </section>
+    <section class="panel cyber-card-panel" aria-labelledby="card-heading">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">YOUR PASSWORD, YOUR CARD</p>
+      <h2 id="card-heading">Q-PASS Cyber Cards</h2>
+    </div>
+    <span class="tag">PNG EXPORT</span>
+  </div>
+  <p class="muted">A personal password card with a randomly selected cyber-awareness or quantum message.</p>
+
+  <div class="card-controls">
+    <label class="field-label" for="card-category">Message collection</label>
+    <select id="card-category">
+      <option value="all">Surprise me — all categories</option>
+      <option value="cyber">Cyber awareness</option>
+      <option value="quantum">Quantum thinking</option>
+      <option value="wisdom">Digital wisdom</option>
+    </select>
+    <label class="check-row">
+      <input id="card-mask" type="checkbox">
+      <span>Mask password on the card</span>
+    </label>
+  </div>
+
+  <div class="cyber-card-preview" aria-live="polite">
+    <div class="card-preview-top">
+      <span class="card-logo">Q</span>
+      <span class="card-brand">Q-PASS</span>
+      <span class="card-card-mark">DIGITAL / PRIVATE</span>
+    </div>
+
+    <div class="card-password-stage">
+      <p id="card-password" class="card-password">Generate a password first</p>
+    </div>
+
+    <div class="card-quote">
+      <span id="card-quote-label">CYBER AWARENESS</span>
+      <p id="card-quote"></p>
+    </div>
+
+    <div class="card-preview-footer">
+      <span>GENERATED LOCALLY</span>
+      <span>KEEP THIS CARD PRIVATE</span>
+    </div>
+  </div>
+
+  <div class="button-row card-actions">
+    <button id="card-copy" class="secondary" type="button" disabled>Copy password</button>
+    <button id="card-shuffle" class="secondary" type="button">Shuffle quote</button>
+    <button id="card-download" class="primary" type="button" disabled>Download PNG card</button>
+  </div>
+
+  <p id="card-status" class="status" role="status" aria-live="polite">Generate a password to enable card actions.</p>
+  <p class="micro">Copy acts only when you select it. An unmasked PNG contains your actual password; anyone with access to that image can read it. Q-PASS does not save or transmit the card.</p>
+</section>
     <section class="panel analysis-panel">
       <div class="panel-heading"><div><p class="eyebrow">SECURITY ANALYSIS</p><h2>Entropy & quantum planning</h2></div><span class="tag">LIVE MODEL</span></div>
       <p id="entropy-status" class="muted">Calculating entropy…</p>
