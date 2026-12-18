@@ -1,0 +1,11 @@
+﻿{
+  "name": "q-pass",
+  "version": "0.2.0-beta",
+  "private": false,
+  "type": "module",
+  "description": "Local Sanskrit-inspired hybrid password generator with transparent entropy analysis",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.mjs"
+  }
+}

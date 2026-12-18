@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none';">
+  <meta name="description" content="Q-PASS is a local Sanskrit-inspired hybrid password generator with transparent security analysis.">
+  <title>Q-PASS — Sanskrit-inspired password generator</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Q-PASS home"><span class="brand-mark">Q</span><span>Q-PASS</span></a>
+    <span class="local-label"><span class="dot"></span> LOCAL GENERATION</span>
+  </header>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">SANSKRIT-INSPIRED · CRYPTOGRAPHICALLY RANDOM</p>
+      <h1>Passwords with<br><span>deeper roots.</span></h1>
+      <p class="intro">A browser-based hybrid password generator. Sanskrit-inspired syllables meet letters, numbers and symbols — generated locally with your browser's cryptographic random source.</p>
+    </section>
+    <section class="workspace">
+      <form id="settings" class="panel settings-panel">
+        <div class="panel-heading"><div><p class="eyebrow">CONFIGURATION</p><h2>Build a password</h2></div><span class="step">01 / 02</span></div>
+        <label class="field-label" for="length">Password length <output id="length-value">24</output> grapheme clusters</label>
+        <input id="length" type="range" min="12" max="128" value="24">
+        <div class="range-ends"><span>12 minimum</span><span>128 maximum</span></div>
+        <label class="field-label" for="script">Script / character mode</label>
+        <select id="script">
+          <option value="devanagari" selected>Devanagari + English / numbers / symbols</option>
+          <option value="iast">IAST transliteration + English / numbers / symbols</option>
+          <option value="both">Both scripts (explicit mixed mode)</option>
+          <option value="ascii">ASCII-compatible only</option>
+        </select>
+        <label class="field-label" for="profile">Generation profile</label>
+        <select id="profile"><option value="weighted" selected>Weighted hybrid (25 / 20 / 25 / 15 / 15)</option><option value="uniform-output">Uniform-output (equal probability per distinct token)</option></select>
+        <label class="check-row"><input id="exclude-ambiguous" type="checkbox"><span>Exclude visually ambiguous characters</span></label>
+        <label class="field-label" for="enforce-tier">Minimum security tier (optional)</label>
+        <select id="enforce-tier"><option value="none" selected>No minimum — show warnings</option><option value="baseline">Require Baseline (128-bit min-entropy)</option><option value="high">Require High (192-bit min-entropy)</option><option value="quantum-margin">Require Quantum-margin (256-bit min-entropy)</option></select>
+        <details class="weights">
+          <summary>Advanced group weights</summary>
+          <p class="muted">Weights are integer basis points and must total 10000. Disabled script groups are excluded and remaining active weights are normalized for generation. Uniform-output ignores these weights and gives every enabled serialized token equal probability.</p>
+          <div class="weight-grid">
+            <label>Devanagari <input id="weight-devanagari" type="number" min="0" max="10000" step="100" value="2500"></label>
+            <label>IAST <input id="weight-iast" type="number" min="0" max="10000" step="100" value="2000"></label>
+            <label>English <input id="weight-english" type="number" min="0" max="10000" step="100" value="2500"></label>
+            <label>Numbers <input id="weight-numbers" type="number" min="0" max="10000" step="100" value="1500"></label>
+            <label>Symbols <input id="weight-symbols" type="number" min="0" max="10000" step="100" value="1500"></label>
+          </div>
+        </details>
+        <button id="generate" class="primary" type="submit">Generate password <span aria-hidden="true">↗</span></button>
+      </form>
+      <section class="panel output-panel" aria-labelledby="output-heading">
+        <div class="panel-heading"><div><p class="eyebrow">YOUR OUTPUT</p><h2 id="output-heading">Generated password</h2></div><span class="step">02 / 02</span></div>
+        <div class="password-wrap"><input id="password" type="password" readonly autocomplete="off" spellcheck="false" aria-label="Generated password"><button id="reveal" class="quiet" type="button" aria-pressed="false">Reveal</button></div>
+        <div class="button-row"><button id="copy" class="secondary" type="button">Copy password</button><button id="clear" class="quiet" type="button">Clear</button></div>
+        <p id="status" class="status" role="status" aria-live="polite">Checking browser capabilities…</p>
+        <div class="metrics">
+          <div><span>Graphemes</span><strong id="grapheme-count">—</strong></div>
+          <div><span>Code points</span><strong id="codepoint-count">—</strong></div>
+          <div><span>UTF-8 bytes</span><strong id="byte-count">—</strong></div>
+        </div>
+        <p class="micro">Generation attempts: <strong id="attempts">—</strong></p>
+      </section>
+    </section>
+    <section class="panel analysis-panel">
+      <div class="panel-heading"><div><p class="eyebrow">SECURITY ANALYSIS</p><h2>Entropy & quantum planning</h2></div><span class="tag">LIVE MODEL</span></div>
+      <p id="entropy-status" class="muted">Calculating entropy…</p>
+      <div class="analysis-grid">
+        <div><span>Min-entropy</span><strong id="min-entropy">—</strong></div>
+        <div><span>Shannon entropy</span><strong id="shannon">—</strong></div>
+        <div><span>Security tier</span><strong id="tier">—</strong></div>
+        <div><span>Grover planning proxy</span><strong id="quantum-proxy">—</strong></div>
+        <div><span>Maximum output probability</span><strong id="max-output-probability">—</strong></div>
+      </div>
+      <div class="minimum-lengths"><span>Shortest length for tiers:</span><strong id="minimum-lengths">—</strong></div>
+      <p class="micro">Classical guessing bounds: <span id="guessing-bounds">—</span></p>
+      <p id="distribution-type" class="micro">Distribution model appears here when analysis is available.</p>
+      <p id="quantum-qualification" class="micro">The Grover figure is a heuristic, not a proven non-uniform bound.</p>
+      <p id="quantum-costs" class="micro">Oracle costs and model limitations appear here.</p>
+      <p class="micro">Exact entropy is certified only for Devanagari and ASCII-only single-grapheme modes. IAST and mixed-script modes deliberately report entropy unavailable until a complete output-state probability model is implemented. No real-world cracking time is estimated.</p>
+      <details><summary>Generation model details</summary><p class="muted">Configured versus active group weights:</p><p id="effective-weights" class="micro">—</p><p class="muted">Entropy model:</p><p id="generation-model" class="micro">—</p></details>
+    </section>
+    <section class="panel baseline-panel"><details open><summary>Baseline comparison — equal length and equal min-entropy</summary><pre id="baseline-results" class="baseline-results">Calculating baseline comparisons…</pre></details></section>
+    <section class="limitations">
+      <h2>Know the limits</h2>
+      <div class="limit-grid">
+        <p><strong>Local, not invisible.</strong> Passwords are generated in this browser and are not sent by Q-PASS. A compromised browser, extension, operating system or deployed JavaScript can still expose them.</p>
+        <p><strong>Not a password vault.</strong> Clipboard managers may retain copied values. Clearing the field does not securely erase JavaScript strings from memory.</p>
+        <p><strong>Check the verifier.</strong> Some services reject, normalize or truncate Unicode passwords. bcrypt implementations commonly have a 72-byte input limit.</p>
+        <p><strong>Quantum-aware, not post-quantum.</strong> Q-PASS does not implement quantum computing, post-quantum key exchange or authentication.</p>
+      </div>
+    </section>
+    <footer><span>Q-PASS · Independent local password generator</span><span>No analytics · No account · No backend</span></footer>
+  </main>
+</body>
+</html>

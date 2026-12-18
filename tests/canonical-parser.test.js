@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseCanonical, hasUniqueTokenization } from '../js/canonical-parser.js';
+import { sardinasPatterson } from '../js/sardinas-patterson.js';
+test('canonical parser chooses longest matching token deterministically',()=>{assert.deepEqual(parseCanonical('kha',['k','h','a','kha']).tokens,['kha'])});
+test('canonical parser reports unparseable suffixes',()=>{assert.equal(parseCanonical('k?',['k']).valid,false)});
+test('intended parse must equal canonical parse',()=>{assert.equal(hasUniqueTokenization('kha',['k','h','a','kha'],['kha']),true);assert.equal(hasUniqueTokenization('kha',['k','h','a','kha'],['k','h','a']),false)});
+test('Sardinas-Patterson detects an ambiguous code',()=>{assert.equal(sardinasPatterson(['0','01','10']).uniquelyDecodable,false)});
+test('Sardinas-Patterson accepts a prefix-free code',()=>{assert.equal(sardinasPatterson(['0','10','11']).uniquelyDecodable,true)});
+test('IAST syllable plus Latin single-character code is not uniquely decodable',()=>{assert.equal(sardinasPatterson(['ka','k','a']).uniquelyDecodable,false)});

@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Rational, gcd, sumRationals } from '../js/rational.js';
+test('gcd handles signs and zero',()=>{assert.equal(gcd(-12n,18n),6n);assert.equal(gcd(0n,9n),9n)});
+test('rational reduces and normalizes denominator sign',()=>{assert.equal(new Rational(6n,-8n).toString(),'-3/4')});
+test('addition and subtraction are exact',()=>{assert.equal(new Rational(1n,3n).add(new Rational(1n,6n)).toString(),'1/2');assert.equal(new Rational(1n,2n).sub(new Rational(1n,3n)).toString(),'1/6')});
+test('multiplication and division are exact',()=>{assert.equal(new Rational(2n,3n).mul(new Rational(9n,4n)).toString(),'3/2');assert.equal(new Rational(2n,3n).div(new Rational(4n,5n)).toString(),'5/6')});
+test('comparison works for negative and positive values',()=>{assert.equal(new Rational(-1n,2n).compare(new Rational(1n,3n)),-1);assert.equal(new Rational(2n,3n).compare(new Rational(4n,6n)),0)});
+test('division by zero is rejected',()=>{assert.throws(()=>new Rational(1n).div(new Rational(0n)),/Division by zero/)});
+test('zero and large BigInts remain exact',()=>{assert.equal(new Rational(0n,999n).toString(),'0/1');assert.equal(new Rational(2n**200n,2n**199n).toString(),'2/1')});
+test('rational summation is exact',()=>{assert.equal(sumRationals([new Rational(1n,4n),new Rational(1n,4n),new Rational(1n,2n)]).toString(),'1/1')});
