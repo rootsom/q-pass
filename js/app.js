@@ -1,4 +1,5 @@
 import { generatePassword } from './generator.js';
+import { initCyberCards } from './card.js';
 import { measureText, checkStableUnicodeRuntime } from './unicode.js';
 import { quantumPlanning } from './quantum.js';
 import { checkMinimumTier } from './security-tiers.js';
@@ -7,6 +8,7 @@ import { checkInventoryRuntime } from './inventory.js';
 const $ = (id) => document.getElementById(id);
 const form = $('settings');
 const output = $('password');
+const cyberCards = initCyberCards(() => output.value);
 const status = $('status');
 const entropyStatus = $('entropy-status');
 let worker = null;
@@ -139,6 +141,7 @@ form.addEventListener('submit', (event) => {
     }
     const result = generatePassword({ ...config, cryptoProvider: globalThis.crypto });
     output.value = result.password;
+    cyberCards.refresh();
     output.type = 'password';
     $('reveal').setAttribute('aria-pressed', 'false');
     $('reveal').textContent = 'Reveal';
@@ -168,6 +171,8 @@ $('copy').addEventListener('click', async () => {
 });
 $('clear').addEventListener('click', () => {
   output.value = '';
+  cyberCards.refresh();
+  cyberCards.refresh();
   output.type = 'password'; $('reveal').textContent = 'Reveal'; $('reveal').setAttribute('aria-pressed','false');
   $('grapheme-count').textContent = '—'; $('codepoint-count').textContent = '—'; $('byte-count').textContent = '—';
   $('attempts').textContent = '—'; $('effective-weights').textContent = '—'; $('generation-model').textContent = '—';

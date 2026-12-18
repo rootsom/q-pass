@@ -3,3 +3,48 @@
 .minimum-lengths{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;color:#89928c;font-size:10px}.minimum-lengths strong{color:var(--accent2);font-weight:600}.baseline-panel{margin-top:16px}.baseline-results{white-space:pre-wrap;overflow-wrap:anywhere;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b9c0b8;margin:14px 0 0}
 
 .weight-grid input:disabled{opacity:.45;cursor:not-allowed}
+
+/* Q-PASS Cyber Cards */
+.card-controls{max-width:520px}
+.card-controls input[type=text]{width:100%;background:#0d1112;border:1px solid #343b3a;border-radius:9px;color:var(--text);padding:11px 12px;font:inherit;font-size:13px}
+.cyber-card-preview{position:relative;overflow:hidden;min-height:330px;margin-top:24px;padding:28px;border:1px solid #78683b;border-radius:14px;background:radial-gradient(ellipse at 85% 5%,#51432355,transparent 44%),linear-gradient(145deg,#1b1d1c,#101212 65%,#282316);box-shadow:inset 0 0 0 5px #111,inset 0 0 0 6px #77683b,0 20px 50px #0005}
+.cyber-card-preview:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background:repeating-linear-gradient(135deg,transparent 0 34px,#c4a85a22 35px 36px,transparent 37px 70px)}
+.card-preview-top,.cyber-card-preview h3,.card-password-label,.card-password,.card-quote,.card-preview-footer{position:relative}
+.card-preview-top{display:flex;align-items:center;gap:11px;color:#e8d69d;font-size:13px;font-weight:800;letter-spacing:.16em}
+.card-logo{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#d5bd72;color:#15140f;font:700 23px Georgia,serif}
+.card-preview-top small{display:block;margin-top:4px;color:#8e928a;font-size:8px;letter-spacing:.13em}
+.card-edition{margin-left:auto;color:#a39a7d;font-size:8px}
+.cyber-card-preview h3{margin:32px 0 8px;font:600 clamp(20px,3vw,29px) Georgia,serif;color:#f1f0e9;overflow-wrap:anywhere}
+.card-password-label,.card-quote span{color:#c8ae68;font-size:9px;font-weight:800;letter-spacing:.18em}
+.card-password{min-height:38px;overflow-wrap:anywhere;color:#e0cb88;font:600 14px/1.7 ui-monospace,Consolas,monospace}
+.card-quote{border-top:1px solid #8b774655;margin-top:22px;padding-top:17px}
+.card-quote p{max-width:720px;margin:10px 0 0;color:#e8e4d7;font:italic 18px/1.45 Georgia,serif}
+.card-preview-footer{margin-top:23px;color:#858a82;font-size:8px;font-weight:700;letter-spacing:.12em}
+.card-actions{align-items:center}
+.card-actions .primary{width:auto;margin:0}
+.card-actions .secondary{flex:0 0 auto}
+.card-actions button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:520px){.cyber-card-preview{padding:23px 19px}.card-edition{display:none}.card-actions{flex-wrap:wrap}.card-actions .primary{flex:1}}
+
+/* Q-PASS Cyber Cards redesign */
+.cyber-card-panel .card-controls{max-width:520px;display:grid;gap:10px}
+.cyber-card-panel #card-category{width:100%;max-width:100%}
+.cyber-card-preview{position:relative;isolation:isolate;overflow:hidden;min-height:390px;margin-top:25px;padding:30px 34px;border:1px solid #8e7948;border-radius:16px;background:radial-gradient(ellipse at 50% 48%,rgba(188,158,85,.12),transparent 48%),radial-gradient(circle at 90% 8%,rgba(205,174,94,.15),transparent 35%),linear-gradient(145deg,#22241f 0%,#111513 52%,#292316 100%);box-shadow:inset 0 0 0 5px #101210,inset 0 0 0 6px rgba(213,189,114,.35),0 22px 55px rgba(0,0,0,.38)}
+.cyber-card-preview:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.23;pointer-events:none;background-image:linear-gradient(rgba(213,189,114,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(213,189,114,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(135deg,#000,transparent 78%)}
+.cyber-card-preview:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;right:-125px;bottom:-155px;border:1px solid rgba(213,189,114,.2);border-radius:50%;box-shadow:0 0 0 22px rgba(213,189,114,.035),0 0 0 46px rgba(213,189,114,.025)}
+.card-preview-top{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;color:#e8d69d;font-size:13px;font-weight:800;letter-spacing:.18em}
+.card-logo{display:grid;place-items:center;width:35px;height:35px;border:1px solid #e2ca82;border-radius:50%;background:linear-gradient(145deg,#e4ce8e,#b99a51);color:#171710;font:700 23px Georgia,serif;box-shadow:0 0 22px rgba(213,189,114,.18)}
+.card-brand{color:#e8d69d;font-size:12px;letter-spacing:.2em}
+.card-card-mark{margin-left:auto;color:#a99b75;font-size:8px;letter-spacing:.16em}
+.card-password-stage{position:relative;display:grid;place-items:center;min-height:205px;padding:30px 12px 16px}
+.card-password{width:100%;margin:0;color:#f0d993;text-align:center;overflow-wrap:anywhere;word-break:break-word;font:600 clamp(23px,4vw,42px)/1.45 "Noto Sans Devanagari","Segoe UI",Arial,sans-serif;letter-spacing:.025em;text-shadow:0 0 24px rgba(213,189,114,.2)}
+.card-quote{position:relative;max-width:900px;margin:0 auto;padding:15px 15px 0;border-top:1px solid rgba(203,180,119,.32);text-align:center}
+.card-quote span{color:#cbb477;font-size:9px;font-weight:800;letter-spacing:.2em}
+.card-quote p{margin:9px auto 0;color:#eee9dc;font:italic clamp(15px,2vw,20px)/1.5 Georgia,serif}
+.card-preview-footer{position:relative;display:flex;justify-content:space-between;gap:12px;margin-top:25px;color:#89897f;font-size:8px;font-weight:700;letter-spacing:.14em}
+.card-actions{align-items:center;flex-wrap:wrap}
+.card-actions button{min-height:42px}
+.card-actions .primary{width:auto;margin:0}
+.card-actions .secondary{flex:0 0 auto}
+.card-actions button:disabled{opacity:.42;cursor:not-allowed}
+@media(max-width:600px){.cyber-card-preview{min-height:350px;padding:23px 18px}.card-password-stage{min-height:175px}.card-card-mark{font-size:7px}.card-preview-footer{font-size:7px;letter-spacing:.08em}.card-actions button{flex:1 1 100%}.card-actions .primary{flex:1 1 100%}}
