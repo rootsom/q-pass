@@ -2,7 +2,6 @@
 
 **Q-PASS** is a dependency-free, browser-based Sanskrit-inspired hybrid password generator. Password generation runs locally in the browser and uses `crypto.getRandomValues()`; generated passwords are not sent to a server by the application.
 
-> **Status: 0.2.0-beta.** This is an integrated working build, not a claim that every requirement in the master engineering specification is complete. In particular, exact entropy is currently available only for the Devanagari and ASCII-compatible single-grapheme profiles. IAST and mixed-script generation work, but their exact serialized-output entropy is deliberately reported as unavailable.
 
 ## Features
 
@@ -19,27 +18,6 @@
 - Explicit copy, reveal and clear controls; no automatic clipboard access or password persistence.
 - No runtime dependencies, analytics, telemetry, API calls or backend.
 
-## Run locally
-
-The application uses JavaScript modules and a module Web Worker. Serve it over localhost rather than opening `index.html` directly with `file://`.
-
-```bash
-cd q-pass
-python3 -m http.server 8000
-```
-
-Open `http://localhost:8000/` in a modern browser. Localhost is a secure context in supported browsers, so Web Crypto is available. Secure contexts are recommended; Web Crypto may exist in some other contexts, but support varies by browser.
-
-## Test
-
-Requires Node.js 22 or newer for the current tested environment.
-
-```bash
-npm test
-npm run check
-```
-
-The project uses Node's built-in test runner. There are no npm dependencies.
 
 ## Generation modes
 
@@ -87,17 +65,6 @@ The Grover panel divides min-entropy by two as an idealized planning heuristic. 
 - Conjunct-mode runtime support is probed by the Unicode module, but a complete contextual conjunct-generation mode is not enabled in this build.
 
 See `docs/` for the detailed policies and outstanding work.
-
-## GitHub Pages deployment
-
-1. Push this repository to a public GitHub repository.
-2. In repository **Settings → Pages**, select **GitHub Actions** as the build and deployment source.
-3. Push to `main` or manually run the **Deploy Q-PASS to GitHub Pages** workflow.
-4. Open the published project-site URL and verify the app loads, generation works, and the browser console has no module/worker/CSP errors.
-
-All asset references are relative. The application is static and does not need a backend, database, paid API or paid hosting plan. The GitHub Actions workflows use official actions; review and pin them to immutable commit SHAs before a security-sensitive stable release.
-
-GitHub Pages is a distribution platform, not a trusted execution enclave. The hosting provider may process visitor connection metadata (for example, IP address and request logs); Q-PASS does not control host-side logging. A compromised repository, action, workflow or deployment can deliver malicious JavaScript. Verify the release commit and checksums; run a locally inspected copy if required.
 
 ## Release integrity
 
